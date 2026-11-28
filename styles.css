@@ -43,7 +43,8 @@
   --hero-extra: calc(100svh - 781 * var(--hero-scale));
   /* הקישורים בפינות: בגודל של הפיגמה, ובמסך גדול גדלים יחד עם הפריים (אבל לא קטנים ממנו) */
   --hero-link-size: max(14px, calc(14 * var(--hero-scale)));  /* UI: במחשב 14 (2 פחות מהפיגמה, לבקשתך) */
-  --phone-button-size: 18px;                        /* כל הכפתורים בטלפון (ההירו, עמוד פרויקט, 404): גדול מהפיגמה, כדי שיהיה קל ללחוץ באצבע */
+  --phone-button-size: 16px;                        /* כל הכפתורים בטלפון (ההירו, עמוד פרויקט, 404) */
+  --phone-ui-size: 14px;                            /* שאר ה-UI בטלפון: "MY ROLE:", "CHECK THESE OUT:" והטקסט ליד אובייקט (2 פחות מהפיגמה, לבקשתך) */
   --hero-edge: max(29px, calc(29 * var(--hero-scale)));                                /* מרחק הקישורים משולי המסך */
   --hero-link-top: max(17px, calc(17 * var(--hero-scale)));                            /* במחשב: About me ו-Classic View למעלה (16 בפיגמה, ועוד פיקסל כדי שהאותיות יישבו כמו שם) */
   --hero-link-bottom: max(19.5px, calc(19.5 * var(--hero-scale)));                     /* במחשב: יצירת הקשר למטה (האותיות במקום כמו בפיגמה) */
@@ -68,7 +69,7 @@
   --classic-column: 323;                    /* Classic View: רוחב הטור של כל פרויקט (הטקסט ממורכז בו) */
   --about-lift: 0;                          /* במחשב: אפשר להרים את About me (הכותרת, הטקסט והכפתור) ביחד. בפיגמה החדשה: במקום */
   /* בטלפון: כמה אזור הלחיצה של כפתור גדול מהטקסט שלו, לכל כיוון (כדי להגיע ל-44px) */
-  --hero-tap-extra: 13px;
+  --hero-tap-extra: 14px;
   --hero-contact-gap: 16px;                         /* בטלפון: הרווח בין Instagram, LinkedIn ו-E-Mail */
   /* עמוד פרויקט חדש במחשב (study): הגדלים מהפיגמה, בפיקסלים קבועים */
   --study-ui-size: 14px;                    /* UI במחשב: 14 (2 פחות מהפיגמה, לבקשתך) */
@@ -239,7 +240,7 @@
   --hero-label-leading: calc(22 / 16);              /* 22 בין השורות, כמו בפיגמה */
   --hero-label-pad-x: calc(6 / 16 * 1em);           /* 6px מהצדדים */
   --hero-label-pad-y: calc(4 / 16 * 1em);           /* 4px למעלה ולמטה */
-  --hero-label-size-mobile: var(--ui-size);         /* בטלפון: בגודל קבוע */
+  --hero-label-size-mobile: var(--phone-ui-size);   /* בטלפון: בגודל קבוע */
   /* לוח הכיוונון לתנועה (motion-tuner.js, רק בכתובת עם ?tune) */
   --tuner-font: system-ui, sans-serif;
   --tuner-text-size: 12px;
@@ -842,8 +843,8 @@ button.hero-link {
     --hero-edge: 18px;
     /* כל הכפתורים בטלפון: 18 (גדול יותר מבפיגמה, כדי שיהיה קל ללחוץ באצבע) */
     --hero-link-size: var(--phone-button-size);
-    --hero-contact-leading: 18px;                   /* גובה השורה של Instagram, LinkedIn, E-Mail */
-    --hero-contact-gap: 24.6px;                     /* בין Instagram, LinkedIn ו-E-Mail: כל שורה 42.6 מהקודמת, כמו בפיגמה */
+    --hero-contact-leading: 16px;                   /* גובה השורה של Instagram, LinkedIn, E-Mail */
+    --hero-contact-gap: 26.6px;                     /* בין Instagram, LinkedIn ו-E-Mail: כל שורה 42.6 מהקודמת, כמו בפיגמה */
 
     /* סגנונות הטקסט בטלפון (Phone ... בפיגמה) */
     --type-lead: 20;                /* הטקסט ב-About me */
@@ -1981,7 +1982,7 @@ body:has(.study) .project-object-canvas {
 /* UI בפיגמה: "MY ROLE:" ו-"CHECK THESE OUT:" */
 .case-label {
   font-family: var(--font-ui);
-  font-size: var(--ui-size);
+  font-size: var(--phone-ui-size);
   font-weight: var(--font-weight-regular);
   line-height: var(--ui-leading);
 }
