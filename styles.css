@@ -20,14 +20,13 @@
   --color-white: #FFFFFF;
   --color-about: #131313;                    /* הרקע הכהה של About me */
 
-  /* פונטים (מ-Google Fonts). שלושה סוגי טקסט בכל האתר: */
-  --font-ui: "Geist Mono", monospace;               /* UI: כל הכפתורים והקישורים, ו-"Overview:", "My Role:" */
-  --font-heading: "Hanken Grotesk", sans-serif;     /* Header: כותרות, התחומים, "ORSI" ו-"PORTFOLIO" בכותרת הראשית */
-  --font-text: "Roboto Serif", serif;               /* SubHeader ו-text: הטקסט הרץ, וגם החלק הדק של הכותרת הראשית */
+  /* פונטים (מ-Google Fonts) */
+  --font-ui: "Geist Mono", monospace;               /* UI: כל הכפתורים והקישורים, ו-"OVERVIEW:", "MY ROLE:" */
+  --font-heading: "Cal Sans", sans-serif;           /* Header: "Hi, I’m", "Portfolio", התחומים, הסקירה והכותרות */
+  --font-text: "Crimson Pro", serif;                /* SubHeader ו-text: כל הטקסט הרץ */
+  --font-italic: "Crimson Text", serif;             /* באיטליק: "Orsi" ו-"Welcome to my" בכותרת, ו-"404" */
   --font-main: var(--font-ui);                      /* ברירת המחדל של הדף (למשל Coming Soon) */
-  --font-weight-light: 200;                         /* Roboto Serif ExtraLight: הכותרת הראשית ו-"404" */
   --font-weight-regular: 400;
-  --font-weight-bold: 700;                          /* Hanken Grotesk Bold */
   --ui-size: 16px;                                  /* UI בפיגמה */
   --ui-leading: 1.1;
   --link-line-offset: 0.35em;                       /* הקו התחתון בהובר: מתחת לסוגריים, ולא נוגע בהם */
@@ -53,13 +52,12 @@
   --hero-heading-min: 18px;                         /* התחומים ב-Classic View */
   /* סגנונות הטקסט בהירו (Text Styles בפיגמה). הגדלים בפיקסלים של הפריים, ו-hero-scale מקטין אותם לפי המסך.
      בטלפון חלק מהם מוגדרים מחדש (בסוף הקובץ) */
-  --type-display: 96;                       /* הכותרת הראשית: החלק הדק (Roboto Serif ExtraLight) */
-  --type-display-bold: calc(100 / 96);      /* "ORSI" ו-"PORTFOLIO" (Hanken Grotesk Bold): 100 לעומת 96 */
-  --type-display-leading: calc(100 * var(--hero-scale));  /* גובה השורה גדל וקטן יחד עם הכותרת, כדי שהשורות לא יעלו זו על זו */
-  /* איפה הכותרת בכל תצוגה: כמה פיקסלים (בפריים) ראש הכותרת מעל אמצע המסך */
-  --title-y: 144;                           /* התצוגה המשחקית (בפיגמה: 238, והאותיות כאן יושבות קצת נמוך יותר בשורה) */
-  --title-y-classic: 273;                   /* Classic View (בפיגמה: 109) */
-  --title-y-about: 229;                     /* About me (בפיגמה: 151) */
+  --type-display: 130;                      /* הכותרת "Hi, I’m Orsi" */
+  --type-display-leading: calc(120 * var(--hero-scale));  /* גובה השורה גדל וקטן יחד עם הכותרת (המרחק בין השורות כמו בפיגמה) */
+  /* איפה הכותרת בכל תצוגה: כמה פיקסלים (בפריים) ראש הכותרת מעל אמצע המסך (האותיות במקום כמו בפיגמה) */
+  --title-y: 166;                           /* התצוגה המשחקית */
+  --title-y-classic: 305;                   /* Classic View */
+  --title-y-about: 242.5;                   /* About me */
   --type-lead: 36;                          /* הטקסט ב-About me */
   --type-lead-leading: 1.1;
   --type-heading: 30;                       /* התחומים ב-Classic View */
@@ -77,12 +75,10 @@
   --study-bar-text-top: 18px;               /* הקישורים בפס (16 בפיגמה, ועוד 2 כדי שהאותיות יישבו כמו שם) */
   --study-margin: 29px;                     /* השוליים בצדדים */
   --study-heading-size: 30px;               /* Desktop Header: הסקירה, התפקידים והתחומים בפוטר */
-  --study-body-size: 20px;                  /* Desktop SubHeader: שורת הקורס, המשפט בפוטר, וכותרות החלקים בקייס סטאדי */
+  --study-body-size: 20px;                  /* Desktop SubHeader: שורת הקורס, הטקסט בקייס סטאדי וכותרות החלקים */
   --study-leading: 1.1;                     /* גובה השורה של שניהם */
-  --study-text-size: 16px;                  /* desktop text: הטקסט הרץ והקישורים בקייס סטאדי */
-  --study-text-leading: 1.4;
   --study-display-size: 60px;               /* "REACH" בקייס סטאדי */
-  --study-display-leading: 80px;
+  --study-display-leading: 60px;
   --study-header-top: 46px;                 /* מהפס עד "OVERVIEW:" (45 בפיגמה, ועוד פיקסל לאותיות) */
   --study-top-height: 296px;                /* מ-"OVERVIEW:" עד "MY ROLE:" */
   --study-object-top: 10px;                 /* האובייקט מתחיל קצת מתחת ל-"OVERVIEW:" */
@@ -93,22 +89,22 @@
   --study-top-figma-height: 296;            /* מ-"OVERVIEW:" עד "MY ROLE:" בפיגמה (מספר בלי px) */
   --study-object-shift: 42px;               /* האובייקט קצת שמאלה ממרכז החלק שלו */
   --study-overview-width: 446px;            /* הטור של הסקירה מימין */
-  --study-overview-gap: 10.4px;             /* מ-"OVERVIEW:" עד הטקסט */
-  --study-role-gap: 6.4px;                  /* מ-"MY ROLE:" עד התפקידים */
-  --study-paragraph-gap: 23px;              /* בין הסקירה לשורת הקורס */
+  --study-overview-gap: 12.4px;             /* מ-"OVERVIEW:" עד הטקסט */
+  --study-role-gap: 8.4px;                  /* מ-"MY ROLE:" עד התפקידים */
+  --study-paragraph-gap: 24px;              /* בין הסקירה לשורת הקורס */
   --study-cover-gap: 34px;                  /* מהתפקידים עד התמונה */
   --study-cover-color: #FD463E;             /* הרקע האדום מאחורי הסרטון בהדר (בעמודים האחרים: צבע אחר) */
   /* הקייס סטאדי */
   --study-text-column: 410px;               /* רוחב טור הטקסט משמאל */
   --study-columns-gap: 57px;                /* בין הטקסט לדימויים */
   --study-media-gap: 20px;                  /* בין הדימויים */
-  --study-title-top: 30px;                  /* מתחת לפס העליון עד "REACH" */
-  --study-links-gap: 0px;                   /* מ-"REACH" עד הקישורים */
-  --study-link-spacing: 21px;               /* בין App flow ל-landing page */
-  --study-chapters-top: 39.6px;             /* מהקישורים עד הכותרת הראשונה */
+  --study-title-top: 42px;                  /* מתחת לפס העליון עד "REACH" */
+  --study-links-gap: 8px;                   /* מ-"REACH" עד הקישורים */
+  --study-link-spacing: 22px;               /* בין App flow ל-landing page */
+  --study-chapters-top: 40px;               /* מהקישורים עד הכותרת הראשונה */
   --study-chapter-gap: 9px;                /* בין כותרות החלקים */
   --study-chapter-text-top: 17px;           /* מהכותרת עד הטקסט שלה */
-  --study-chapter-text-bottom: 1.4px;       /* מהטקסט עד הכותרת הבאה (10.4 בפיגמה, פחות הרווח שבין כותרות) */
+  --study-chapter-text-bottom: 27px;        /* מהטקסט עד הכותרת הבאה (36 פחות הרווח שבין כותרות) */
   --study-chapter-time: 0.5s;               /* כמה זמן לוקח לטקסט להתחלף */
   --study-chapter-shift: 24px;              /* כמה הטקסט זז למעלה / למטה כשהוא מתחלף */
   --study-panel: #F2F2F2;                   /* הרקע האפור מאחורי המסכים */
@@ -182,46 +178,45 @@
   --study-footer-column: 323px;             /* רוחב העמודה של כל פרויקט (הטקסט ממורכז בה) */
   --study-footer-object-bottom: 255px;      /* מלמעלה עד התחתית של כל האובייקטים (כולם על אותו קו) */
   --study-footer-text-top: 262px;           /* מלמעלה עד הכותרות */
+  --study-footer-about-size: 22px;          /* המשפט מתחת לכותרת (Desktop Body בפיגמה של הפוטר) */
   --study-contact-top: 448px;               /* מלמעלה עד יצירת הקשר בתחתית הפוטר */
   /* עמוד 404: פריים של 1440×781 במחשב ו-393×670 בטלפון, שגדל וקטן לפי המסך */
   --not-found-scale: min(calc(100vw / 1440), calc(100svh / 781), calc(var(--hero-max-scale) * 1px));  /* עד מסך ברוחב 1920, כמו עמוד הבית */
-  --not-found-size: 600;                    /* "404" (Roboto Serif ExtraLight) */
-  --not-found-leading: 360;                 /* 0.6 מהגודל, כמו בפיגמה */
-  --not-found-x: 0.5;                       /* "404" באמצע */
-  --not-found-y: -128.5;                    /* מרכז השורה של "404" ביחס לאמצע הגובה */
+  --not-found-size: 600;                    /* "404" */
+  --not-found-leading: 100;
+  --not-found-x: -27.5;                     /* "404" קצת שמאלה מהמרכז */
+  --not-found-y: -64.5;                     /* השורה של "404" ביחס לאמצע הגובה */
   --not-found-subtitle-size: 36;            /* "This page Was Not Found" */
-  --not-found-subtitle-leading: 1.1;
+  --not-found-subtitle-leading: 100px;
   --not-found-subtitle-width: max-content;  /* במחשב בשורה אחת */
-  --not-found-subtitle-x: 0.5;
-  --not-found-subtitle-y: 182.3;            /* מרכז השורה ביחס לאמצע הגובה (180.3 בפיגמה, ועוד 2 לאותיות) */
+  --not-found-subtitle-x: 0;
+  --not-found-subtitle-y: 165.5;            /* מרכז השורה ביחס לאמצע הגובה */
   --not-found-home-y: 265.5;                /* [Go Back Home] ביחס לאמצע הגובה */
   --not-found-home-x: 0;
   --not-found-home-size: var(--study-ui-size);  /* [Go Back Home] */
   --study-footer-about-top: 9px;            /* מהכותרת עד המשפט */
+  --study-footer-about-width: 219;          /* רוחב המשפט בפיגמה, בטקסט של 22 (מספר בלי px: הרוחב גדל יחד עם הטקסט) */
   /* עמוד פרויקט בטלפון (case): פריים ברוחב 393 בפיגמה. הטקסטים בגודל קבוע, הדימויים נמתחים לרוחב המסך */
   --case-margin: 18px;                      /* השוליים בצדדים */
   --case-bar-height: 53px;                  /* הפס העליון הלבן */
   --case-bar-text-top: 25px;                /* הקישורים בפס: 25 מלמעלה */
   --case-ui-size: var(--phone-button-size); /* הקישורים בפס העליון: כמו כל הכפתורים בטלפון */
-  --case-text-size: 16px;                   /* phone text: "Overview:", הטקסט הרץ והקישורים */
-  --case-text-leading: 1.4;
-  --case-heading-size: 22px;                /* phone text sans: התפקידים, הסקירה והמשפט המרכזי של כל חלק */
-  --case-leading: 1.1;
-  --case-roles-leading: 1.2;                /* התפקידים */
+  --case-text-size: 20px;                   /* כל הטקסטים (Text ו-Desktop Body בפיגמה) */
   --case-footer-text-size: 18px;            /* התחומים מתחת לאובייקטים בפוטר */
+  --case-leading: 1.1;
   --case-object-top: 25px;                  /* מהפס עד האובייקט */
   --case-object-width: 254;                 /* האובייקט בהדר, בפיקסלים */
   --case-object-height: 128;
-  --case-role-top: 48px;                    /* מהאובייקט עד "MY ROLE:" */
-  --case-role-gap: 8.4px;                   /* מ-"MY ROLE:" עד התפקידים */
-  --case-role-row-gap: 3.6px;               /* בין שתי שורות התפקידים */
-  --case-role-column: calc(50% + 15.5px);   /* הטור השמאלי של התפקידים: הימני מתחיל 15.5 אחרי אמצע המסך */
-  --case-cover-top: 20.6px;                 /* מהתפקידים עד הסרטון */
-  --case-text-width: 357px;                 /* הטקסט הרץ של כל חלק */
-  --case-title-gap: 10px;                   /* משם החלק ("Insight:") עד המשפט המרכזי */
-  --case-lead-gap: 16px;                    /* מהמשפט המרכזי עד ההסבר */
-  --case-footer-title-gap: 23.4px;          /* מ-"CHECK THESE OUT:" עד הפרויקטים בפוטר */
-  --case-credits-gap: 16px;                 /* מהסקירה עד שורת הקורס */
+  --case-role-top: 41px;                    /* מהאובייקט עד "MY ROLE:" */
+  --case-role-gap: 17.6px;                  /* מ-"MY ROLE:" עד התפקידים (התפקידים במקום כמו בפיגמה) */
+  --case-role-row-gap: 8px;                 /* בין שתי שורות התפקידים */
+  --case-role-column: 179px;                /* הטור השמאלי של התפקידים: הימני מתחיל באמצע המסך */
+  --case-cover-top: 34px;                   /* מהתפקידים עד הסרטון */
+  --case-text-width: 336px;                 /* הטקסט הרץ של כל חלק */
+  --case-title-gap: 13px;                   /* משם החלק ("Insight:") עד המשפט המרכזי */
+  --case-lead-gap: 19px;                    /* מהמשפט המרכזי עד ההסבר */
+  --case-footer-title-gap: 28.6px;          /* מ-"CHECK THESE OUT:" עד הפרויקטים בפוטר (הפרויקטים במקום כמו בפיגמה) */
+  --case-credits-gap: 19px;                 /* מהסקירה עד שורת הקורס */
   --case-links-top: 15px;                   /* משורת הקורס עד הקישורים */
   --case-link-spacing: 22px;                /* בין App flow ל-landing page */
   --case-block-gap: 40px;                   /* בין טקסט לדימוי */
@@ -278,12 +273,12 @@
   --process-side: calc(29 * var(--unit));            /* השוליים בצדדים */
   --process-back-top: calc(22 * var(--unit));        /* [Hi, I’m Orsi] למעלה משמאל */
   --process-title-top: calc(98 * var(--unit-grow));       /* מלמעלה עד הכותרת */
-  --process-title-size: calc(96 * var(--unit-grow));      /* הכותרת, כמו בעמוד הבית (החלק הדק) */
-  --process-title-leading: calc(100 * var(--unit-grow));
+  --process-title-size: calc(130 * var(--unit-grow));     /* הכותרת, כמו בעמוד הבית */
+  --process-title-leading: calc(120 * var(--unit-grow));   /* כמו בעמוד הבית */
   --process-steps-top: calc(75 * var(--unit-grow));       /* מהכותרת עד התאריך הראשון (387 בפריים) */
   --process-text-width: calc(323 * var(--unit));     /* רוחב הטקסט של כל שלב */
   --process-date-size: calc(30 * var(--unit));       /* התאריך (Desktop Heading) */
-  --process-note-size: calc(20 * var(--unit));       /* המשפט מתחת לתאריך (SubHeader) */
+  --process-note-size: calc(22 * var(--unit));       /* המשפט מתחת לתאריך */
   --process-leading: 1.1;
   --process-note-gap: calc(5 * var(--unit));         /* מהתאריך עד המשפט */
   --process-panel-top: calc(10 * var(--unit));       /* מהמשפט עד הרקע האפור */
@@ -298,8 +293,8 @@
 @media (min-width: 1920px) {
   :root {
     --process-date-size: 34px;
-    --process-note-size: 22px;
-    --process-text-width: calc(323 / 20 * 22px);   /* רוחב הטקסט גדל יחד איתו, כדי שיישבר כמו בפיגמה */
+    --process-note-size: 24px;
+    --process-text-width: calc(323 / 22 * 24px);   /* רוחב הטקסט גדל יחד איתו, כדי שיישבר כמו בפיגמה */
   }
 }
 
@@ -378,11 +373,11 @@ img {
   line-height: var(--ui-leading);
 }
 
-/* הכותרת, כמו בעמוד הבית: החלק הדק ב-Roboto Serif, ו-"ORSI" ו-"PROCESS" ב-Hanken Grotesk Bold */
+/* הכותרת, כמו בעמוד הבית: "Hi, I’m" ו-"Process" ב-Cal Sans, "Orsi" ו-"That was my" באיטליק */
 .process-title {
-  font-family: var(--font-text);
+  font-family: var(--font-heading);
   font-size: var(--process-title-size);
-  font-weight: var(--font-weight-light);
+  font-weight: var(--font-weight-regular);
   line-height: var(--process-title-leading);
   text-align: center;
   white-space: nowrap;
@@ -392,10 +387,9 @@ img {
   display: block;
 }
 
-.process-title-bold {
-  font-family: var(--font-heading);
-  font-size: calc(var(--type-display-bold) * 1em);
-  font-weight: var(--font-weight-bold);
+.process-title-italic {
+  font-family: var(--font-italic);
+  font-style: italic;
 }
 
 .process-steps {
@@ -418,7 +412,6 @@ img {
 .process-date {
   font-family: var(--font-heading);
   font-size: var(--process-date-size);
-  font-weight: var(--font-weight-bold);
 }
 
 .process-note {
@@ -567,16 +560,15 @@ button.hero-link {
   display: none;
 }
 
-/* הכותרת: במרכז המסך, בשתי שורות. בכל תצוגה היא בגודל ובגובה אחרים, ועוברת ביניהם ברכות.
-   החלק הדק ב-Roboto Serif ExtraLight, ו-"ORSI" ו-"PORTFOLIO" ב-Hanken Grotesk Bold */
+/* הכותרת: במרכז המסך, בשתי שורות. בכל תצוגה היא בגודל ובגובה אחרים, ועוברת ביניהם ברכות */
 .hero-title {
   position: absolute;
   top: calc(50% - var(--title-y) * var(--hero-scale));
   left: 50%;
   transform: translateX(-50%);
-  font-family: var(--font-text);
+  font-family: var(--font-heading);
   font-size: calc(var(--type-display) * var(--hero-scale));
-  font-weight: var(--font-weight-light);
+  font-weight: var(--font-weight-regular);
   line-height: var(--type-display-leading);
   text-align: center;
   white-space: nowrap;
@@ -589,7 +581,7 @@ button.hero-link {
   display: block;
 }
 
-/* ", WELCOME" ו-"TO MY PORTFOLIO": נעלמים ב-About me (ושם נשאר רק "HI, I’M ORSI") */
+/* "Welcome to my Portfolio": נעלמת ב-About me */
 .hero-title-welcome {
   transition: opacity 0.4s ease, visibility 0.4s;
 }
@@ -599,24 +591,12 @@ button.hero-link {
   visibility: hidden;
 }
 
-/* ", WELCOME" בסוף השורה הראשונה: ב-About me מתכווץ לרוחב 0, כדי ש-"HI, I’M ORSI" יעבור לאמצע ברכות */
-.hero-title-welcome-end {
-  display: inline-block;
-  max-width: 7em;
-  overflow: hidden;
-  vertical-align: top;
-  transition: opacity 0.4s ease, visibility 0.4s, max-width var(--hero-view-time) var(--hero-view-ease);
-}
-
-.hero.is-about .hero-title-welcome-end {
-  max-width: 0;
-}
-
-/* "ORSI" ו-"PORTFOLIO": פונט אחר, קצת גדול יותר */
-.hero-title-bold {
-  font-family: var(--font-heading);
-  font-size: calc(var(--type-display-bold) * 1em);
-  font-weight: var(--font-weight-bold);
+/* "Orsi" ו-"Welcome to my": פונט אחר, באיטליק.
+   line-height: 0: הפונט השני לא מגדיל את השורה, וגובה השורה נשאר כמו בפיגמה */
+.hero-title-name {
+  font-family: var(--font-italic);
+  font-style: italic;
+  line-height: 0;
 }
 
 /* האזור שבו מצוירים האובייקטים: כל המסך, מעל הכותרת.
@@ -744,7 +724,7 @@ button.hero-link {
   width: calc(var(--field-width) / var(--type-heading) * 1em);
   font-family: var(--font-heading);
   font-size: max(var(--hero-heading-min), calc(var(--type-heading) * var(--hero-scale)));
-  font-weight: var(--font-weight-bold);
+  font-weight: var(--font-weight-regular);
   line-height: var(--type-heading-leading);
 }
 
@@ -804,8 +784,8 @@ button.hero-link {
 
 .about-text {
   --delay: 0.6s;
-  top: calc(50% + (288 - 390.5 - var(--about-lift)) * var(--hero-scale));  /* 286 בפריים (והאותיות כאן קצת גבוהות יותר בשורה) */
-  width: calc(1079 / 36 * 1em);
+  top: calc(50% + (297 - 390.5 - var(--about-lift)) * var(--hero-scale));  /* 296 בפריים (ועוד פיקסל לאותיות) */
+  width: calc(863 / 36 * 1em);
   font-family: var(--font-text);
   font-size: max(var(--hero-text-min), calc(var(--type-lead) * var(--hero-scale)));
   line-height: var(--type-lead-leading);
@@ -822,7 +802,6 @@ button.hero-link {
   .hero,
   .hero .hero-title,
   .hero .hero-title-welcome,
-  .hero .hero-title-welcome-end,
   .hero .hero-contact-list,
   .hero .hero-link-view,
   .hero .classic-item,
@@ -847,22 +826,21 @@ button.hero-link {
     --hero-contact-gap: 26.6px;                     /* בין Instagram, LinkedIn ו-E-Mail: כל שורה 42.6 מהקודמת, כמו בפיגמה */
 
     /* סגנונות הטקסט בטלפון (Phone ... בפיגמה) */
-    --type-lead: 20;                /* הטקסט ב-About me */
-    --type-lead-leading: 1.4;
+    --type-lead: 20;                /* phone subheader: הטקסט ב-About me */
+    --type-lead-leading: 1.2;
     --type-heading: 24;             /* Phone Header: התחומים ב-Classic View */
     --type-heading-leading: 1.2;
     --type-body: 20;                /* phone subheader: המשפט על כל פרויקט */
-    --type-body-leading: normal;
-    --type-display: 50;             /* phone Serif: הכותרת */
-    --type-display-bold: 1;         /* "ORSI" ו-"PORTFOLIO" באותו גודל */
-    --type-display-leading: 50px;   /* גובה שורה קבוע */
+    --type-body-leading: 1.2;
+    --type-display: 60;             /* הכותרת */
+    --type-display-leading: 60px;   /* גובה שורה קבוע */
 
     /* איפה נגמרת הכותרת, מהראש שלה: שלוש שורות. כשהטקסט גדול מגובה השורה (מסך גדול),
        האותיות בולטות מתחת לשורה, אז מוסיפים גם את זה */
     --title-bottom: calc(3 * var(--type-display-leading)
                          + max(0px, (var(--type-display) * var(--hero-scale) - var(--type-display-leading)) / 2));
-    /* המרחק מראש הכותרת ל-Instagram (בפיגמה: 194, בתצוגה המשחקית וב-Classic View) */
-    --title-to-contacts: calc(var(--title-bottom) + 44 * var(--hero-scale));
+    /* המרחק מראש הכותרת ל-Instagram (בפיגמה: 25 מתחת לכותרת, בתצוגה המשחקית וב-Classic View) */
+    --title-to-contacts: calc(var(--title-bottom) + 27 * var(--hero-scale));
     --contacts-height: calc(3 * var(--hero-contact-leading) + 2 * var(--hero-contact-gap));  /* גובה רשימת הקישורים */
   }
 
@@ -892,12 +870,13 @@ button.hero-link {
   /* Instagram, LinkedIn, E-Mail: אחד מתחת לשני, מתחת לכותרת */
   .hero-contact-list {
     position: absolute;
-    top: calc(50svh - 157 * var(--hero-scale) + var(--title-to-contacts));  /* מתחת לכותרת */
+    top: calc(50svh - 170 * var(--hero-scale) + var(--title-to-contacts));  /* מתחת לכותרת */
     left: calc(50% - (196.5 - 88) * var(--hero-scale));
     display: flex;
     flex-direction: column;
     gap: var(--hero-contact-gap);
     transition: top var(--hero-view-time) var(--hero-view-ease),
+                left var(--hero-view-time) var(--hero-view-ease),
                 opacity 0.3s ease, visibility 0.3s;
   }
 
@@ -919,24 +898,12 @@ button.hero-link {
     inset: calc(var(--hero-contact-gap) / -2) calc(-1 * var(--hero-tap-extra));
   }
 
-  /* הכותרת בשלוש שורות: הרוחב (ב-em) שובר אותה כמו בפיגמה (HI, I’M ORSI, / WELCOME TO / MY PORTFOLIO) */
+  /* הכותרת בשלוש שורות: הרוחב (ב-em) שובר את "Welcome to my Portfolio" כמו בפיגמה */
   /* svh ולא %: כך הכותרת לא קופצת כשההירו מתארך ב-Classic View */
   .hero-title {
-    top: calc(50svh - 157 * var(--hero-scale));  /* 178 בפריים */
-    width: calc(357 / 50 * 1em);
+    top: calc(50svh - 170 * var(--hero-scale));  /* 165 בפריים */
+    width: calc(352 / 60 * 1em);
     white-space: normal;
-  }
-
-  /* בטלפון השורות נשברות לפי הרוחב, אז החלקים הם חלק מהטקסט הרגיל */
-  .hero-title-line,
-  .hero-title-welcome-end {
-    display: inline;
-  }
-
-  /* ב-About me נשאר רק "HI, I’M ORSI" (הכותרת מופיעה מחדש ברכות, hero.js) */
-  .hero.is-about .hero-title-welcome,
-  .hero.is-about .hero-title-welcome-end {
-    display: none;
   }
 
   /* --- Classic View בטלפון: עמוד ארוך שגוללים בו (פריים של 393×2028 בפיגמה) --- */
@@ -961,9 +928,10 @@ button.hero-link {
     top: calc(102 * var(--hero-scale));
   }
 
-  /* Instagram, LinkedIn, E-Mail: באותו מרחק מהכותרת כמו בתצוגה המשחקית */
+  /* Instagram, LinkedIn, E-Mail: באותו מרחק מהכותרת כמו בתצוגה המשחקית, וקצת שמאלה (66 בפריים) */
   .hero.is-classic .hero-contact-list {
     top: calc(102 * var(--hero-scale) + var(--title-to-contacts));
+    left: calc(50% - (196.5 - 66) * var(--hero-scale));
   }
 
   /* הפרויקטים אחד מתחת לשני. כל פרויקט: אובייקט וצמוד אליו הטקסט,
@@ -973,8 +941,8 @@ button.hero-link {
     display: flex;
     flex-direction: column;
     gap: calc(70 * var(--hero-scale));
-    /* הפרויקט הראשון: 60 מתחת ל-E-Mail */
-    padding-top: calc(102 * var(--hero-scale) + var(--title-to-contacts) + var(--contacts-height) + 60 * var(--hero-scale));
+    /* הפרויקט הראשון: 50 מתחת ל-E-Mail */
+    padding-top: calc(102 * var(--hero-scale) + var(--title-to-contacts) + var(--contacts-height) + 50 * var(--hero-scale));
     padding-bottom: calc(28 * var(--hero-scale));
   }
 
@@ -997,23 +965,23 @@ button.hero-link {
     margin-top: calc(4 * var(--hero-scale));
   }
 
-  .classic-item-reach        { --field-width: 357; --about-width: 247; }
+  .classic-item-reach        { --field-width: 357; --about-width: 225; }
   .classic-item-talk         { --field-width: 357; --about-width: 254; }
   .classic-item-small-spaces { --field-width: 357; --about-width: 238; }
   .classic-item-euka         { --field-width: 357; --about-width: 261; }
 
   /* --- About me בטלפון: הכותרת בשורה אחת, והאובייקטים בשורה בתחתית --- */
   .hero.is-about .hero-title {
-    top: calc(50svh - 232 * var(--hero-scale));  /* 103 בפריים */
+    top: calc(50svh - 203 * var(--hero-scale));  /* 134 בפריים (האותיות במקום כמו בפיגמה) */
   }
 
   .about-text {
-    top: calc(50svh + (169 - 335) * var(--hero-scale));
+    top: calc(50svh + (204 - 335) * var(--hero-scale));
     width: calc(331 / 20 * 1em);
   }
 
   .about-cv {
-    top: calc(50svh + (437 - 335) * var(--hero-scale));
+    top: calc(50svh + (419 - 335) * var(--hero-scale));
   }
 }
 
@@ -1280,17 +1248,11 @@ body:has(.study) .project-object-canvas {
   line-height: var(--study-leading);
 }
 
-/* בקייס סטאדי הטקסט קטן יותר (desktop text) */
-.study-case .study-body-text {
-  font-size: var(--study-text-size);
-  line-height: var(--study-text-leading);
-}
-
 /* Desktop Header */
 .study-heading-text {
   font-family: var(--font-heading);
   font-size: var(--study-heading-size);
-  font-weight: var(--font-weight-bold);
+  font-weight: var(--font-weight-regular);
   line-height: var(--study-leading);
 }
 
@@ -1397,7 +1359,7 @@ body:has(.study) .project-object-canvas {
   text-transform: uppercase;   /* בפיגמה: "REACH" */
   font-family: var(--font-heading);
   font-size: var(--study-display-size);
-  font-weight: var(--font-weight-bold);
+  font-weight: var(--font-weight-regular);
   line-height: var(--study-display-leading);
 }
 
@@ -1429,7 +1391,6 @@ body:has(.study) .project-object-canvas {
   color: inherit;
   font-family: var(--font-heading);
   font-size: var(--study-body-size);
-  font-weight: var(--font-weight-bold);
   line-height: var(--study-leading);
   text-align: left;
   cursor: pointer;
@@ -1622,10 +1583,10 @@ body:has(.study) .project-object-canvas {
 }
 
 /* כל אובייקט: הגודל שלו בפיגמה, וכמה הוא זז ממרכז העמודה (shift) */
-.study-footer-reach        { --object-width: 271; --object-height: 136; --object-shift: 0;    --field-width: 265; --about-width: 219; }
-.study-footer-talk         { --object-width: 268; --object-height: 167; --object-shift: -2.5; --field-width: 225; --about-width: 256; }
-.study-footer-small-spaces { --object-width: 307; --object-height: 163; --object-shift: 0;    --field-width: 265; --about-width: 256; }
-.study-footer-euka         { --object-width: 225; --object-height: 178; --object-shift: -8;   --field-width: 265; --about-width: 256; }
+.study-footer-reach        { --object-width: 271; --object-height: 136; --object-shift: 0;    --field-width: 265; }
+.study-footer-talk         { --object-width: 268; --object-height: 167; --object-shift: -2.5; --field-width: 225; }
+.study-footer-small-spaces { --object-width: 307; --object-height: 163; --object-shift: 0;    --field-width: 265; }
+.study-footer-euka         { --object-width: 225; --object-height: 178; --object-shift: -8;   --field-width: 265; }
 
 .study-footer-item {
   position: relative;
@@ -1651,8 +1612,9 @@ body:has(.study) .project-object-canvas {
 }
 
 .study-footer-about {
-  max-width: calc(var(--about-width) / 20 * 1em);
+  max-width: calc(var(--study-footer-about-width) / 22 * 1em);
   margin: var(--study-footer-about-top) auto 0;
+  font-size: var(--study-footer-about-size);
 }
 
 /* יצירת קשר בתחתית הפוטר: מייל משמאל, LinkedIn באמצע, Instagram מימין */
@@ -1741,7 +1703,7 @@ body:has(.study) .project-object-canvas {
     --study-ui-size: 15px;
     --study-body-size: 22px;
     --study-heading-size: 34px;
-    --study-text-size: 17px;
+    --study-footer-about-size: 24px;
     --grid-overview-max: var(--grid-overview-max-big);
   }
 }
@@ -1861,7 +1823,7 @@ body:has(.study) .project-object-canvas {
 .study-about-title {
   font-family: var(--font-heading);
   font-size: var(--study-body-size);
-  font-weight: var(--font-weight-bold);
+  font-weight: var(--font-weight-regular);
   line-height: var(--study-leading);
 }
 
@@ -1871,7 +1833,7 @@ body:has(.study) .project-object-canvas {
 
 /* שתי פסקאות: שורה ריקה ביניהן */
 .study-about-text p + p {
-  margin-top: calc(var(--study-text-leading) * 1em);
+  margin-top: calc(var(--study-leading) * 1em);
 }
 
 /* שני מסכים, כל אחד על רקע אפור משלו (448×592) */
@@ -1987,19 +1949,19 @@ body:has(.study) .project-object-canvas {
   line-height: var(--ui-leading);
 }
 
-/* phone text בפיגמה: "Overview:", "Insight:" והטקסט הרץ */
+/* Desktop Body בפיגמה: "Overview:", "Insight:" והטקסט הרץ */
 .case-body-text {
   font-family: var(--font-text);
   font-size: var(--case-text-size);
   font-weight: var(--font-weight-regular);
-  line-height: var(--case-text-leading);
+  line-height: var(--case-leading);
 }
 
-/* phone text sans בפיגמה: התפקידים, הסקירה והמשפט המרכזי של כל חלק */
+/* Text בפיגמה: התפקידים, הסקירה והמשפט המרכזי של כל חלק */
 .case-heading-text {
   font-family: var(--font-heading);
-  font-size: var(--case-heading-size);
-  font-weight: var(--font-weight-bold);
+  font-size: var(--case-text-size);
+  font-weight: var(--font-weight-regular);
   line-height: var(--case-leading);
 }
 
@@ -2032,7 +1994,6 @@ body:has(.study) .project-object-canvas {
 
 /* התפקידים בשני טורים: הימני מתחיל באמצע המסך */
 .case-roles {
-  line-height: var(--case-roles-leading);
   display: grid;
   grid-template-columns: var(--case-role-column) auto;
   row-gap: var(--case-role-row-gap);
@@ -2070,7 +2031,7 @@ body:has(.study) .project-object-canvas {
 
 /* שתי פסקאות: שורה ריקה ביניהן */
 .case-running-text p + p {
-  margin-top: calc(var(--case-text-leading) * 1em);
+  margin-top: calc(var(--case-leading) * 1em);
 }
 
 /* שורת הקורס והקישורים: קרוב יותר לסקירה */
@@ -2232,7 +2193,7 @@ body:has(.study) .project-object-canvas {
   margin-top: var(--case-footer-text-top);
   font-family: var(--font-heading);
   font-size: var(--case-footer-text-size);
-  font-weight: var(--font-weight-bold);
+  font-weight: var(--font-weight-regular);
   line-height: var(--case-leading);
   text-align: center;
 }
@@ -2381,9 +2342,10 @@ body:has(.study) .project-object-canvas {
   left: calc(50% + var(--not-found-x) * var(--not-found-scale));
   top: calc(50% + var(--not-found-y) * var(--not-found-scale));
   transform: translate(-50%, -50%);
-  font-family: var(--font-text);
+  font-family: var(--font-italic);
   font-size: calc(var(--not-found-size) * var(--not-found-scale));
-  font-weight: var(--font-weight-light);
+  font-style: italic;
+  font-weight: var(--font-weight-regular);
   line-height: calc(var(--not-found-leading) * var(--not-found-scale));
   white-space: nowrap;
 }
@@ -2394,8 +2356,9 @@ body:has(.study) .project-object-canvas {
   top: calc(50% + var(--not-found-subtitle-y) * var(--not-found-scale));
   width: var(--not-found-subtitle-width);
   transform: translate(-50%, -50%);
-  font-family: var(--font-text);
+  font-family: var(--font-italic);
   font-size: calc(var(--not-found-subtitle-size) * var(--not-found-scale));
+  font-style: italic;
   line-height: var(--not-found-subtitle-leading);
   text-align: center;
 }
@@ -2429,15 +2392,15 @@ body:has(.study) .project-object-canvas {
 @media (max-width: 767px) {
   :root {
     --not-found-scale: min(calc(100vw / 393), calc(100svh / 670));
-    --not-found-size: 200;
-    --not-found-leading: 120;
-    --not-found-x: -2.5;
-    --not-found-y: -148;
-    --not-found-subtitle-size: 20;
-    --not-found-subtitle-width: calc(160 * var(--not-found-scale));  /* בטלפון בשתי שורות: "This page Was / Not Found" */
-    --not-found-subtitle-x: 0;
-    --not-found-subtitle-y: -9;
-    --not-found-home-y: 177;
+    --not-found-size: 250;
+    --not-found-x: -10.9;
+    --not-found-y: -134;
+    --not-found-subtitle-size: 26;
+    --not-found-subtitle-leading: 1.1;
+    --not-found-subtitle-width: calc(140 * var(--not-found-scale));  /* בטלפון בשתי שורות */
+    --not-found-subtitle-x: 0.5;
+    --not-found-subtitle-y: -2;
+    --not-found-home-y: 165;
     --not-found-home-x: 0.5;
     --not-found-home-size: var(--phone-button-size);
   }
