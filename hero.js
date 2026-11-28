@@ -8,7 +8,7 @@
 // - נגיעה או לחיצה מסובבת אותו, ואחרי סיבוב הוא חוזר לזווית המנוחה
 // ב-Classic View האובייקטים מסתדרים בשורה ומרחפים קלות במקום. אי אפשר להזיז אותם,
 // אבל הם עדיין מגיבים: מתקרבים כשהעכבר עליהם, ומסתובבים בנגיעה או בגרירה.
-// ב-About me האובייקטים עוברים לפינות ומתנהגים כמו ב-Classic View.
+// ב-About me האובייקטים מתרחקים ויוצאים מהמסך (About ריק), וחוזרים כשיוצאים ממנו.
 // בטלפון הם נעים בתחתית כמו על מסוע: יוצאים מצד אחד של המסך וחוזרים מהצד השני.
 // במעבר בין התצוגות כל אובייקט עף בתנועה רכה למקום החדש שלו.
 // ==========================================
@@ -42,9 +42,6 @@ const OBJECTS = [
     mobile: [210, 63, 151, 76],
     classicDesktop: [55, 416, 271, 136],
     classicMobile: [36, 464, 321, 161],
-    aboutDesktop: [1180, 132, 231, 117],
-    aboutMobile: [330, 570, 111, 56],
-    conveyorSlot: 3,        // המקום בתור על המסוע (About בטלפון)
   },
   {
     name: 'talk about it',
@@ -56,9 +53,6 @@ const OBJECTS = [
     mobile: [27, 64, 156, 97],
     classicDesktop: [407, 385, 268, 167],
     classicMobile: [31, 799, 331, 207],
-    aboutDesktop: [118, 568, 284, 178],
-    aboutMobile: [-50, 549, 114, 71],  // חלק מהאובייקט מחוץ למסך, כמו בפיגמה
-    conveyorSlot: 0,        // המקום בתור על המסוע (About בטלפון)
   },
   {
     name: 'small spaces',
@@ -70,9 +64,6 @@ const OBJECTS = [
     mobile: [178, 499, 184, 98],
     classicDesktop: [743, 389, 307, 163],
     classicMobile: [16, 1204, 360, 192],
-    aboutDesktop: [29, 128, 281, 150],
-    aboutMobile: [179, 553, 136, 73],
-    conveyorSlot: 2,        // המקום בתור על המסוע (About בטלפון)
   },
   {
     name: 'euka tea',
@@ -84,9 +75,6 @@ const OBJECTS = [
     mobile: [27, 544, 131, 104],
     classicDesktop: [1129, 374, 225, 178],
     classicMobile: [52, 1572, 287, 227],
-    aboutDesktop: [1175, 551, 200, 159],
-    aboutMobile: [69, 553, 96, 77],
-    conveyorSlot: 1,        // המקום בתור על המסוע (About בטלפון)
   },
 ];
 
@@ -132,13 +120,10 @@ const IDLE = {
 };
 
 // --- About בטלפון: המסוע ---
-const CONVEYOR = {
-  grow: 1.6,             // פי כמה גדולים מהפיגמה
-  spacing: 210,          // המרחק בין אובייקט לאובייקט על המסוע (בפיקסלים של הפריים)
-  speed: 30,             // כמה פיקסלים בשנייה המסוע זז שמאלה
-  y: 590,                // גובה המסוע בפריים (המרכז של האובייקטים)
+// About: האובייקטים מתרחקים מהמרכז עד שהם יוצאים מהמסך (וחוזרים כשיוצאים מ-About)
+const ABOUT_EXIT = {
+  margin: 80,            // כמה פיקסלים (בפריים) מעבר לקצה המסך הם נעצרים, כדי שלא יציצו
 };
-let conveyorDistance = 0;  // כמה המסוע זז מאז שנכנסו ל-About
 
 // --- המעבר בין התצוגות ---
 const VIEW_CHANGE = {
@@ -314,29 +299,23 @@ function layout() {
       item.space.style.setProperty('--object-height', `${rest.bottom - rest.top}px`);
     }
 
-    // About: ממורכז כמו הפריים, במחשב ובטלפון
-    const [ax, ay, aw, ah] = mobile ? item.aboutMobile : item.aboutDesktop;
-    item.calmPlaces.about = new THREE.Vector2(
-      heroScreen.width / 2 + (ax + aw / 2 - frame.width / 2) * spread,
-      heroScreen.height / 2 + (ay + ah / 2 - frame.height / 2) * scale,
+    // About: מחוץ למסך. כל אובייקט ממשיך בכיוון שלו מהמרכז (מהמקום שלו בתצוגה המשחקית),
+    // עד שהוא כולו מחוץ למסך, בגודל של התצוגה המשחקית
+    const center = new THREE.Vector2(heroScreen.width / 2, heroScreen.height / 2);
+    const away = item.homeOnHero.clone().sub(center);
+    if (away.lengthSq() < 1) away.set(0, -1);
+    away.normalize();
+    const radius = Math.hypot(w, h) / 2 * scale * frame.objectSize;        // חצי מהאובייקט, בערך
+    const edge = Math.min(                                                // המרחק מהמרכז עד קצה המסך, בכיוון הזה
+      away.x ? (heroScreen.width / 2) / Math.abs(away.x) : Infinity,
+      away.y ? (heroScreen.height / 2) / Math.abs(away.y) : Infinity,
     );
-    item.calmSizes.about = fit(item, aw, ah) * (mobile ? CONVEYOR.grow : frame.calmSize);
+    item.calmPlaces.about = center.clone().addScaledVector(away, edge + radius + ABOUT_EXIT.margin * scale);
+    item.calmSizes.about = item.playfulSize;
   }
 
   // בטלפון גובה העמוד תלוי במקום ששמרנו לאובייקטים, אז מתאימים שוב את אזור הציור
   if (mobile) fitDrawingArea();
-}
-
-// המקום של אובייקט על המסוע. כשהוא יוצא משמאל (מחוץ למסך) הוא קופץ לסוף התור מימין
-function conveyorPlace(item) {
-  const frame = FRAMES.mobile;
-  const loop = CONVEYOR.spacing * OBJECTS.length;  // אורך המסוע כולו, ארוך מהמסך
-  const along = THREE.MathUtils.euclideanModulo((item.conveyorSlot + 0.5) * CONVEYOR.spacing - conveyorDistance, loop);
-  const x = along - (loop - frame.width) / 2;  // המסוע ממורכז, והקצוות שלו מחוץ למסך
-  return new THREE.Vector2(
-    heroScreen.width / 2 + (x - frame.width / 2) * scale,
-    heroScreen.height / 2 + (CONVEYOR.y - frame.height / 2) * scale,
-  );
 }
 
 // איפה הקצה העליון והתחתון של אובייקט שעומד בזווית המנוחה, ביחס למרכז שלו (בפיקסלים)
@@ -915,15 +894,14 @@ function setView(nextView, animate = true) {
 
   view = nextView;
   if (view !== 'about') mainView = view;
-  conveyorDistance = 0;  // המסוע מתחיל מההתחלה
   hero.classList.toggle('is-classic', view === 'classic');
   hero.classList.toggle('is-about', view === 'about');
   for (const button of viewButtons) {
-    button.textContent = mainView === 'classic' ? '[Playful View]' : '[Classic View]';
+    button.textContent = mainView === 'classic' ? '[PLAYFUL VIEW]' : '[CLASSIC VIEW]';
   }
   for (const button of aboutButtons) {
-    // ב-About: הכפתור מחזיר אחורה (במחשב [Back Home], בטלפון [Go Back])
-    button.textContent = view === 'about' ? (button.dataset.backLabel || '[Go Back]') : button.dataset.label;
+    // ב-About: הכפתור מחזיר אחורה ([GO BACK])
+    button.textContent = view === 'about' ? (button.dataset.backLabel || '[GO BACK]') : button.dataset.label;
   }
 
   // משחררים את מה שמחזיקים ומסתירים את הטקסט
@@ -1041,8 +1019,6 @@ function update() {
   heroRect = hero.getBoundingClientRect();
   containerRect = container.getBoundingClientRect();
   const playful = view === 'playful';
-  const onConveyor = view === 'about' && MOBILE_QUERY.matches;
-  if (onConveyor && !REDUCE_MOTION) conveyorDistance += CONVEYOR.speed * dt;
 
   // העכבר (במחשב): על איזה אובייקט הוא עומד. בודקים בכל פריים, כי האובייקטים זזים גם כשהעכבר לא
   let hovered = null;
@@ -1123,8 +1099,7 @@ function update() {
       item.lift += (liftTarget - item.lift) * (1 - Math.exp(-liftSpeed(item, liftTarget, 8) * dt));
 
       let placeOnHero = item.calmPlaces[view];
-      if (onConveyor) placeOnHero = conveyorPlace(item);
-      else if (view === 'classic' && MOBILE_QUERY.matches) placeOnHero = classicSpacePlace(item);
+      if (view === 'classic' && MOBILE_QUERY.matches) placeOnHero = classicSpacePlace(item);
       const place = heroToWorld(placeOnHero);
       const tilt = view === 'classic' ? item.classicTilt : item.tilt;  // ב-Classic View: ישר יותר
       target = {

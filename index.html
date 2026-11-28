@@ -5,11 +5,15 @@
   <!-- מתאים את העמוד לרוחב המסך בטלפון ובטאבלט -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Or Sinalevich</title>
+  <!-- הפאביקון: [O] ב-Geist Mono (הסמל בלשונית של הדפדפן, ובאייפון כשמוסיפים למסך הבית) -->
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="/images/favicon-512.png">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
 
   <!-- הפונטים מהפיגמה, מ-Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aldrich&family=Cal+Sans&family=Crimson+Text:ital@0;1&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono&family=Hanken+Grotesk:wght@700&family=Roboto+Serif:opsz,wght@8..144,200;8..144,400&display=swap">
 
   <link rel="stylesheet" href="styles.css">
 
@@ -43,31 +47,31 @@
       <!-- קישורים בשתי שורות: כל שורה מקבלת קו משלה בהובר (hero-link-line).
            מייל משמאל, LinkedIn באמצע, Instagram מימין -->
       <!-- במחשב: לחיצה מעתיקה את כתובת המייל (copy-email.js) -->
-      <a class="hero-link hero-link-two-lines hero-link-email" href="mailto:orsinalevich@gmail.com" data-copy-email><span class="hero-link-line">E-Mail</span><br><span class="hero-link-line copy-email-feedback" aria-live="polite">[Say Hi]</span></a>
-      <a class="hero-link hero-link-two-lines hero-link-linkedin" href="https://www.linkedin.com/in/orsinalevich/" target="_blank" rel="noopener"><span class="hero-link-line">LinkedIn</span><br><span class="hero-link-line">[Connect]</span></a>
-      <a class="hero-link hero-link-two-lines hero-link-instagram" href="https://www.instagram.com/orsi.221/" target="_blank" rel="noopener"><span class="hero-link-line">Instagram</span><br><span class="hero-link-line">[orsi.221]</span></a>
-      <!-- פותח את About me, ושם הופך ל-[Back Home] (data-back-label, hero.js) -->
-      <button class="hero-link hero-link-about" type="button" data-about-toggle data-back-label="[Back Home]">[About me]</button>
+      <a class="hero-link hero-link-two-lines hero-link-email" href="mailto:orsinalevich@gmail.com" data-copy-email><span class="hero-link-line">E-MAIL</span><br><span class="hero-link-line copy-email-feedback" aria-live="polite">[Say Hi]</span></a>
+      <a class="hero-link hero-link-two-lines hero-link-linkedin" href="https://www.linkedin.com/in/orsinalevich/" target="_blank" rel="noopener"><span class="hero-link-line">LINKEDIN</span><br><span class="hero-link-line">[Connect]</span></a>
+      <a class="hero-link hero-link-two-lines hero-link-instagram" href="https://www.instagram.com/orsi.221/" target="_blank" rel="noopener"><span class="hero-link-line">INSTAGRAM</span><br><span class="hero-link-line">[orsi.221]</span></a>
+      <!-- פותח את About me, ושם הופך ל-[GO BACK] שמחזיר אחורה (data-back-label, hero.js) -->
+      <button class="hero-link hero-link-about" type="button" data-about-toggle data-back-label="[GO BACK]">[ABOUT ME]</button>
       <!-- מחליף בין התצוגה המשחקית ל-Classic View (hero.js) -->
-      <button class="hero-link hero-link-view" type="button" data-view-toggle>[Classic View]</button>
+      <button class="hero-link hero-link-view" type="button" data-view-toggle>[CLASSIC VIEW]</button>
     </nav>
 
     <!-- קישורים בטלפון: למעלה עמודים, מתחת לכותרת יצירת קשר -->
     <nav class="hero-nav hero-nav-mobile">
-      <button class="hero-link hero-link-about" type="button" data-about-toggle>[About Me]</button>
-      <button class="hero-link hero-link-view" type="button" data-view-toggle>[Classic View]</button>
+      <button class="hero-link hero-link-about" type="button" data-about-toggle data-back-label="[GO BACK]">[ABOUT ME]</button>
+      <button class="hero-link hero-link-view" type="button" data-view-toggle>[CLASSIC VIEW]</button>
       <div class="hero-contact-list">
-        <a class="hero-link" href="https://www.instagram.com/orsi.221/" target="_blank" rel="noopener">[Instagram]</a>
-        <a class="hero-link" href="https://www.linkedin.com/in/orsinalevich/" target="_blank" rel="noopener">[LinkedIn]</a>
+        <a class="hero-link" href="https://www.instagram.com/orsi.221/" target="_blank" rel="noopener">[INSTAGRAM]</a>
+        <a class="hero-link" href="https://www.linkedin.com/in/orsinalevich/" target="_blank" rel="noopener">[LINKEDIN]</a>
         <!-- בטלפון: לחיצה פותחת את אפליקציית המייל -->
-        <a class="hero-link" href="mailto:orsinalevich@gmail.com">[E-Mail]</a>
+        <a class="hero-link" href="mailto:orsinalevich@gmail.com">[E-MAIL]</a>
       </div>
     </nav>
 
-    <!-- הכותרת הראשית: שתי שורות. ב-About me רואים רק את הראשונה -->
+    <!-- הכותרת הראשית: שתי שורות במחשב, שלוש בטלפון. ב-About me נשאר רק "HI, I’M ORSI" -->
     <h1 class="hero-title">
-      <span class="hero-title-line">Hi, I’m <em class="hero-title-name">Orsi</em></span>
-      <span class="hero-title-line hero-title-welcome"><em class="hero-title-name">Welcome to my</em> Portfolio</span>
+      <span class="hero-title-line">HI, I’M <strong class="hero-title-bold">ORSI</strong><span class="hero-title-welcome hero-title-welcome-end">, WELCOME</span></span>
+      <span class="hero-title-line hero-title-welcome">TO MY <strong class="hero-title-bold">PORTFOLIO</strong></span>
     </h1>
 
     <!-- האובייקטים התלת-ממדיים מצוירים כאן (hero.js) -->
@@ -103,7 +107,7 @@
     <p class="about-part about-text">A Product and UX/UI designer, graduating from Bezalel in 2027. I design smart interfaces that solve complex problems, and I love building my designs with code. Looking for a Junior Product or UX/UI Designer role.</p>
     <!-- הקו"ח: נפתחים בטאב חדש בדפדפן (משם אפשר להוריד או להדפיס).
          כדי לעדכן: מחליפים את הקובץ בתיקייה cv בקובץ חדש באותו שם -->
-    <a class="hero-link about-part about-cv" href="cv/OrSinalevichCV.pdf" target="_blank" rel="noopener">[See my CV]</a>
+    <a class="hero-link about-part about-cv" href="cv/OrSinalevichCV.pdf" target="_blank" rel="noopener">[SEE MY CV]</a>
 
     <!-- הטקסט שמופיע ליד אובייקט: בהובר ובזמן שמחזיקים אותו במחשב, ובזמן נגיעה בטלפון.
          התוכן והמיקום נקבעים ב-hero.js (label של כל אובייקט) -->

@@ -22,7 +22,7 @@ document.querySelectorAll('[data-copy-email]').forEach((link) => {
     }
 
     // פידבק: הטקסט מתחלף ל-"[Copied!]" וחוזר אחרי רגע
-    feedback.textContent = '[Copied!]';
+    feedback.textContent = '[COPIED!]';
     clearTimeout(timer);
     timer = setTimeout(() => {
       feedback.textContent = originalText;
