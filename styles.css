@@ -782,7 +782,7 @@ button.hero-link {
   visibility: hidden;
 }
 
-/* החלקים של About: מוסתרים, ומופיעים אחרי שהאובייקטים יצאו מהמסך */
+/* החלקים של About: מוסתרים, ומופיעים אחרי שהאובייקטים זזו (במחשב יוצאים מהמסך, בטלפון יורדים למסוע) */
 .about-part {
   position: absolute;
   left: 50%;
@@ -1001,7 +1001,7 @@ button.hero-link {
   .classic-item-small-spaces { --field-width: 357; --about-width: 238; }
   .classic-item-euka         { --field-width: 357; --about-width: 261; }
 
-  /* --- About me בטלפון: הכותרת בשורה אחת (האובייקטים מחוץ למסך) --- */
+  /* --- About me בטלפון: הכותרת בשורה אחת, והאובייקטים בשורה בתחתית --- */
   .hero.is-about .hero-title {
     top: calc(50svh - 232 * var(--hero-scale));  /* 103 בפריים */
   }
