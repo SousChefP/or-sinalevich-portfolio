@@ -18,6 +18,9 @@ const watcher = new MutationObserver((changes) => {
   }
 });
 
+// באייפון, מצב "לחוץ" (:active ב-CSS) עובד רק אם יש בעמוד מאזין לנגיעה. המאזין הזה ריק, רק בשביל זה
+document.addEventListener('touchstart', () => {}, { passive: true });
+
 for (const element of underlined) {
   copyText(element);
   watcher.observe(element, { childList: true, characterData: true, subtree: true });

@@ -34,6 +34,8 @@ const IDLE = {
   dragSpin: 0.15,        // כמה גרירה מסובבת אותו
   returnSpring: 3.5,     // כמה חזק הוא חוזר לזווית המנוחה אחרי סיבוב
   tapMaxMove: 6,         // תזוזה מקסימלית (בפיקסלים) שעדיין נחשבת לחיצה ולא גרירה
+  pushTilt: 0.35,        // לחיצה על אובייקט שהוא קישור: כמה הוא נוטה לאחור (החלק העליון מתרחק), כאילו נדחף
+  pushDepth: 30,         // ...וכמה הוא מתרחק מהמסך
 };
 
 const REDUCE_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -110,7 +112,12 @@ function createProjectObject(link) {
     spinVelocity: new THREE.Vector2(),  // מהירות הסיבוב
     press: null,                        // איפה התחילה הלחיצה, ואיפה העכבר / האצבע עכשיו
     hovered: false,
+    // בפוקוס מהמקלדת (נראה כמו הובר). בודקים גם עכשיו: האובייקט נבנה רק כשמגיעים אליו,
+    // ו-Tab מגיע אליו לפני שהוא נבנה, כך שהפוקוס כבר שם כשהוא נוצר
+    focused: link.matches(':focus-visible'),
+    isLink: link.matches('a[href]'),    // רק אובייקט שהוא קישור (בפוטר) "נדחף" בלחיצה
     lift: 0,
+    push: 0,                            // כמה הוא "נדחף" עכשיו: 0 רגיל, 1 לחוץ
     floatPhase: Math.random() * Math.PI * 2,  // כל אובייקט מרחף בקצב קצת אחר
   };
 
@@ -143,6 +150,10 @@ function createProjectObject(link) {
 
   link.addEventListener('pointerenter', (event) => { if (event.pointerType === 'mouse') state.hovered = true; });
   link.addEventListener('pointerleave', () => { state.hovered = false; });
+
+  // פוקוס מהמקלדת (Tab): אותו דבר כמו הובר, כל עוד האובייקט בפוקוס
+  link.addEventListener('focus', () => { state.focused = link.matches(':focus-visible'); });
+  link.addEventListener('blur', () => { state.focused = false; });
 
   return state;
 }
@@ -207,7 +218,11 @@ function update() {
 
     const wave = REDUCE_MOTION ? 0 : Math.sin(time * IDLE.floatSpeed * Math.PI + state.floatPhase);
     const sway = REDUCE_MOTION ? 0 : Math.sin(time * 0.37 + state.floatPhase * 2);
-    state.lift += ((state.hovered || state.press ? IDLE.hoverLift : 0) - state.lift) * (1 - Math.exp(-8 * dt));
+    // מתקרב בהובר, בפוקוס ובלחיצה (בטלפון אין הובר, אז הלחיצה מראה אותו)
+    state.lift += ((state.hovered || state.focused || state.press ? IDLE.hoverLift : 0) - state.lift) * (1 - Math.exp(-8 * dt));
+    // לחוץ: קישור שלוחצים עליו (ולא גוררים) נוטה לאחור ומתרחק
+    const pushed = state.isLink && state.press && !state.press.moved;
+    state.push += ((pushed ? 1 : 0) - state.push) * (1 - Math.exp(-14 * dt));
     springBack(state, 'x', dt);
     springBack(state, 'y', dt);
 
@@ -215,10 +230,10 @@ function update() {
     object.position.set(
       box.left + box.width / 2 - window.innerWidth / 2,
       window.innerHeight / 2 - (box.top + box.height / 2) + wave * IDLE.floatHeight,
-      state.lift,
+      state.lift - state.push * IDLE.pushDepth,
     );
     object.rotation.set(
-      item.tilt[0] + state.spin.x + mouseTilt.y * IDLE.mouseTilt,
+      item.tilt[0] + state.spin.x + mouseTilt.y * IDLE.mouseTilt - state.push * IDLE.pushTilt,
       item.tilt[1] + state.spin.y + mouseTilt.x * IDLE.mouseTilt + sway * IDLE.floatSway,
       item.tilt[2] + wave * IDLE.floatTurn,
     );

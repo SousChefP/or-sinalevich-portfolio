@@ -397,6 +397,7 @@ let suppressClick = false;             // לא להפעיל קישור שנמצ�
 let pointerInside = false;             // העכבר נמצא מעל ההירו (במחשב)
 let lastHovered = null;                // האובייקט שהעכבר היה עליו בפריים הקודם (כדי שלא ירעד בתפר)
 let lastClient = { x: 0, y: 0 };       // המיקום האחרון של העכבר במסך
+let focusedItem = null;                // האובייקט שהקישור שלו בפוקוס מהמקלדת (Tab): נראה כמו הובר
 
 // --- הטקסט שמופיע ליד אובייקט ---
 // במחשב: כשהעכבר מעל האובייקט וכל עוד מחזיקים אותו. בטלפון: כל עוד האצבע עליו.
@@ -655,6 +656,44 @@ hero.addEventListener('click', (event) => {
     suppressClick = false;
   }
 }, true);
+
+// ==========================================
+// מקלדת: קישור שקוף לכל אובייקט, כדי שאפשר יהיה להגיע אליו ב-Tab
+// (האובייקטים מצוירים בתוך canvas, ובשביל הדפדפן הם לא כפתורים).
+// בפוקוס האובייקט גדל כמו בהובר, ובתצוגה המשחקית הטקסט שלו מופיע מעליו. Enter פותח את הפרויקט
+// ==========================================
+const objectLinks = document.querySelector('.hero-object-links');
+
+for (const item of OBJECTS) {
+  const link = document.createElement('a');
+  link.className = 'hero-object-link';
+  link.href = item.page;
+  link.textContent = `${item.name}: ${item.label}`;  // מה שקורא מסך מקריא
+  objectLinks.appendChild(link);
+  item.link = link;
+
+  link.addEventListener('focus', () => {
+    if (link.matches(':focus-visible')) focusedItem = item;
+  });
+  link.addEventListener('blur', () => {
+    if (focusedItem !== item) return;
+    focusedItem = null;
+    if (labelItem === item && !held) hideLabel();
+  });
+  // Enter: כמו לחיצה על האובייקט (שוקע לרגע ואז העמוד נפתח)
+  link.addEventListener('click', (event) => {
+    event.preventDefault();
+    openProject(item);
+  });
+}
+
+// ב-About במחשב האובייקטים מחוץ למסך, אז Tab מדלג עליהם
+function updateObjectLinks() {
+  const hidden = view === 'about' && !MOBILE_QUERY.matches;
+  for (const item of OBJECTS) item.link.tabIndex = hidden ? -1 : 0;
+}
+updateObjectLinks();
+MOBILE_QUERY.addEventListener('change', updateObjectLinks);
 
 // ==========================================
 // ניעור הטלפון: האובייקטים עפים לכיוון ההפוך לתנועה (כמו דברים בקופסה שמנערים)
@@ -932,6 +971,7 @@ function setView(nextView, animate = true) {
   conveyorDistance = 0;  // המסוע מתחיל מההתחלה
   hero.classList.toggle('is-classic', view === 'classic');
   hero.classList.toggle('is-about', view === 'about');
+  updateObjectLinks();
   for (const button of viewButtons) {
     button.textContent = mainView === 'classic' ? '[PLAYFUL VIEW]' : '[CLASSIC VIEW]';
   }
@@ -1071,10 +1111,20 @@ function update() {
     hero.style.cursor = !hovered ? '' : playful ? 'none' : 'grab';
   }
   lastHovered = hovered;
-  if (playful && pointerInside && !held) {
-    labelByTouch = false;  // העכבר: הטקסט בנקודה של הסמן
-    if (hovered) showLabel(hovered);
-    else hideLabel();
+  const mouseHovered = hovered;
+  // פוקוס מהמקלדת: האובייקט גדל כמו בהובר (אם העכבר לא על אובייקט אחר)
+  if (!hovered && focusedItem) hovered = focusedItem;
+
+  if (playful && !held) {
+    if (pointerInside && mouseHovered) {
+      labelByTouch = false;  // העכבר: הטקסט בנקודה של הסמן
+      showLabel(mouseHovered);
+    } else if (focusedItem) {
+      labelByTouch = true;   // מקלדת: הטקסט מעל האובייקט (כמו בנגיעה באצבע)
+      showLabel(focusedItem);
+    } else if (pointerInside) {
+      hideLabel();
+    }
   }
 
   for (const item of OBJECTS) {

@@ -31,6 +31,7 @@
   --ui-leading: 1.1;
   --link-line-offset: 0.35em;                       /* הקו התחתון בהובר: מתחת לסוגריים, ולא נוגע בהם */
   --link-line-room: -0.6em;                         /* כמה מקום יש לקו מתחת לשורה (כדי שלא ייחתך) */
+  --opacity-pressed: 0.6;                           /* כפתור טקסט בזמן לחיצה */
 
   /* ההירו: מידת קנה מידה. פיקסל אחד בפריים של פיגמה (1440×781 במחשב),
      קטן או גדל לפי המסך כך שכל הפריים תמיד נכנס */
@@ -509,9 +510,47 @@ img {
   transition: clip-path 0.3s ease;
 }
 
-.hero-link:hover::after,
-.hero-link:hover .hero-link-line::after {
-  clip-path: inset(0 0 var(--link-line-room));     /* בהובר: נחשף עד הקצוות */
+/* הקו נחשף עד הקצוות:
+   - בהובר: רק במכשירים עם עכבר (בטלפון ה"הובר" נתקע אחרי נגיעה, ואז צריך ללחוץ פעמיים)
+   - בפוקוס מהמקלדת: נשאר כל עוד הכפתור בפוקוס
+   - בלחיצה: בכל מכשיר (בטלפון זה מחליף את ההובר) */
+@media (hover: hover) {
+  .hero-link:hover::after,
+  .hero-link:hover .hero-link-line::after {
+    clip-path: inset(0 0 var(--link-line-room));
+  }
+}
+
+.hero-link:focus-visible::after,
+.hero-link:focus-visible .hero-link-line::after,
+.hero-link:active::after,
+.hero-link:active .hero-link-line::after {
+  clip-path: inset(0 0 var(--link-line-room));
+}
+
+/* בפוקוס הקו מחליף את המסגרת של הדפדפן */
+.hero-link:focus-visible {
+  outline: none;
+}
+
+/* לחוץ: כל הכפתורים והקישורים שהם טקסט נעשים שקופים יותר */
+.hero-link:active,
+.study-chapter-title:active,
+.study-text-link:active,
+.case-text-link:active,
+.coming-soon-link:active {
+  opacity: var(--opacity-pressed);
+}
+
+/* הקישורים השקופים של האובייקטים (hero.js): לא נראים ולא תופסים מקום.
+   הם שם רק בשביל המקלדת וקוראי מסך. בפוקוס האובייקט עצמו גדל, במקום מסגרת */
+.hero-object-link {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 /* כפתורים (About, Classic View) נראים בדיוק כמו הקישורים */
@@ -1032,6 +1071,11 @@ button.hero-link {
   top: calc(50% + (var(--y) - 411.5) * var(--project-scale));
   width: calc(var(--w) * var(--project-scale));
   height: calc(var(--h) * var(--project-scale));
+}
+
+/* בפוקוס מהמקלדת האובייקט מתקרב כמו בהובר (project-object.js), במקום המסגרת של הדפדפן */
+.project-object:focus-visible {
+  outline: none;
 }
 
 /* הציור של האובייקט: שקוף, על כל המסך, כדי שהאובייקט לא ייחתך כשהוא זז.
