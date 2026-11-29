@@ -533,13 +533,23 @@ img {
   outline: none;
 }
 
-/* לחוץ: כל הכפתורים והקישורים שהם טקסט נעשים שקופים יותר */
-.hero-link:active,
-.study-chapter-title:active,
-.study-text-link:active,
-.case-text-link:active,
-.coming-soon-link:active {
-  opacity: var(--opacity-pressed);
+/* לחוץ, עם עכבר: כל הכפתורים והקישורים שהם טקסט נעשים שקופים יותר */
+@media (hover: hover) {
+  .hero-link:active,
+  .study-chapter-title:active,
+  .study-text-link:active,
+  .case-text-link:active,
+  .coming-soon-link:active {
+    opacity: var(--opacity-pressed);
+  }
+}
+
+/* לחוץ, בטלפון (בלי עכבר): רק הקו התחתון, שמופיע בבת אחת */
+@media (hover: none) {
+  .hero-link:active::after,
+  .hero-link:active .hero-link-line::after {
+    transition: none;
+  }
 }
 
 /* הקישורים השקופים של האובייקטים (hero.js): לא נראים ולא תופסים מקום.
