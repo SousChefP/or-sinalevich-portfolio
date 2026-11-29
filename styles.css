@@ -23,7 +23,7 @@
   /* פונטים (מ-Google Fonts) */
   --font-ui: "Geist Mono", monospace;               /* UI: כל הכפתורים והקישורים, ו-"OVERVIEW:", "MY ROLE:" */
   --font-heading: "Cal Sans", sans-serif;           /* Header: "Hi, I’m", "Portfolio", התחומים, הסקירה והכותרות */
-  --font-text: "Crimson Pro", serif;                /* SubHeader ו-text: כל הטקסט הרץ */
+  --font-text: "Crimson Text", serif;               /* SubHeader ו-text: כל הטקסט הרץ (Regular) */
   --font-italic: "Crimson Text", serif;             /* באיטליק: "Orsi" ו-"Welcome to my" בכותרת, ו-"404" */
   --font-main: var(--font-ui);                      /* ברירת המחדל של הדף (למשל Coming Soon) */
   --font-weight-regular: 400;
@@ -32,6 +32,9 @@
   --link-line-offset: 0.35em;                       /* הקו התחתון בהובר: מתחת לסוגריים, ולא נוגע בהם */
   --link-line-room: -0.6em;                         /* כמה מקום יש לקו מתחת לשורה (כדי שלא ייחתך) */
   --opacity-pressed: 0.6;                           /* כפתור טקסט בזמן לחיצה */
+  --classic-cursor-height: 240px;                   /* ניסוי: גובה הדימוי שמחליף את הסמן ב-Classic View */
+  --classic-cursor-height-laptop: 170px;            /* ...של דימוי המחשב (רחב) */
+  --classic-cursor-height-watch: 160px;             /* ...ושל השעון החכם */
 
   /* ההירו: מידת קנה מידה. פיקסל אחד בפריים של פיגמה (1440×781 במחשב),
      קטן או גדל לפי המסך כך שכל הפריים תמיד נכנס */
@@ -561,6 +564,39 @@ img {
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+/* ניסוי: ב-Classic View, בהובר על אובייקט או כותרת, הסמן הופך לדימוי מהפרויקט (hero.js).
+   הדימוי צמוד לעכבר (position: fixed), ולא תופס לחיצות */
+.classic-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: var(--classic-cursor-height);
+  width: auto;
+  pointer-events: none;
+  z-index: 10;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+/* הגודל לפי המכשיר שבדימוי (data-device, hero.js): מחשב ושעון נמוכים יותר מהטלפונים */
+.classic-cursor[data-device="laptop"] {
+  height: var(--classic-cursor-height-laptop);
+}
+
+.classic-cursor[data-device="watch"] {
+  height: var(--classic-cursor-height-watch);
+}
+
+.classic-cursor.is-visible {
+  opacity: 1;
+}
+
+/* כל עוד הדימוי מוצג, הסמן הרגיל מוסתר (גם מעל הטקסט) */
+.hero.has-cursor-image,
+.hero.has-cursor-image * {
+  cursor: none;
 }
 
 /* כפתורים (About, Classic View) נראים בדיוק כמו הקישורים */

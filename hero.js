@@ -26,8 +26,8 @@ import { createEukaTea } from './3d objects/euka-tea-object/euka-tea-object.js';
 // האובייקט מוקטן או מוגדל כך שימלא את המלבן הזה, ואז מוגדל עוד לפי objectSize.
 // ב-Classic View בטלפון הפריים ארוך (393×2028), וגוללים בו. לכן שם המיקום נמדד מלמעלה.
 const FRAMES = {
-  desktop: { width: 1440, height: 781, objectSize: 1.25, calmSize: 1 },  // objectSize: פי כמה גדול מהפיגמה
-  mobile: { width: 393, height: 670, objectSize: 1.4, calmSize: 1 },    // calmSize: ב-Classic View וב-About
+  desktop: { width: 1440, height: 781, objectSize: 1.25, calmSize: 1.2 },  // objectSize: פי כמה גדול מהפיגמה
+  mobile: { width: 393, height: 670, objectSize: 1.4, calmSize: 1 },    // calmSize: פי כמה גדול מהפיגמה ב-Classic View (בטלפון כבר כמעט ברוחב המסך)
 };
 
 // הסדר כאן הוא הסדר בשורה של Classic View (משמאל לימין / מלמעלה למטה)
@@ -35,6 +35,13 @@ const OBJECTS = [
   {
     name: 'REACH',
     page: 'projects/reach/',   // עמוד הפרויקט: לחיצה על האובייקט פותחת אותו
+    // ב-Classic View: בהובר על האובייקט או על הכותרת, הסמן הופך לדימויים האלה, אחד אחרי השני.
+    // device: איזה מכשיר בדימוי (קובע את הגודל, styles.css)
+    cursorImages: [
+      { src: 'images/cursor/reach.png', device: 'phone' },
+      { src: 'images/cursor/reach-laptop.png', device: 'laptop' },
+      { src: 'images/cursor/reach-watch.png', device: 'watch' },
+    ],
     create: createReach,
     tilt: [0.25, -0.4, 0.12],    // נראה קצת מלמעלה ומימין, עולה ימינה
     label: 'Product Design, UX/UI, Branding',  // הטקסט שמופיע בהובר ובזמן שמחזיקים את האובייקט (כמו הכותרת ב-Classic View)
@@ -48,6 +55,13 @@ const OBJECTS = [
   {
     name: 'talk about it',
     page: 'projects/talk-about-it/',   // עמוד הפרויקט: לחיצה על האובייקט פותחת אותו
+    cursorImages: [   // ב-Classic View: הדימויים שמחליפים את הסמן, אחד אחרי השני
+      { src: 'images/cursor/talk-about-it.png', device: 'laptop' },
+      { src: 'images/cursor/talk-about-it-phone-1.png', device: 'phone' },
+      { src: 'images/cursor/talk-about-it-phone-2.png', device: 'phone' },
+      { src: 'images/cursor/talk-about-it-phone-3.png', device: 'phone' },
+      { src: 'images/cursor/talk-about-it-phone-4.png', device: 'phone' },
+    ],
     create: createTalkAboutIt,
     tilt: [-0.22, 0.45, -0.14],  // זווית המנוחה (x, y, z). לכל אובייקט זווית אחרת
     label: 'Web Design, Brand Identity',
@@ -61,6 +75,12 @@ const OBJECTS = [
   {
     name: 'small spaces',
     page: 'projects/small-spaces/',   // עמוד הפרויקט: לחיצה על האובייקט פותחת אותו
+    cursorImages: [   // ב-Classic View: הדימויים שמחליפים את הסמן, אחד אחרי השני
+      { src: 'images/cursor/small-spaces.png', device: 'phone' },         // מסך הפתיחה
+      { src: 'images/cursor/small-spaces-club.png', device: 'phone' },    // הפרימיום (Small Spaces+ Club)
+      { src: 'images/cursor/small-spaces-shower.png', device: 'phone' },  // המקלחת (תזכורות)
+      { src: 'images/cursor/small-spaces-laptop.png', device: 'laptop' }, // דף הנחיתה
+    ],
     create: createSmallSpaces,
     tilt: [-0.35, -0.2, 0.06],   // נראה מלמטה, פונה קצת שמאלה
     label: 'Illustration for Digital Products',
@@ -74,6 +94,11 @@ const OBJECTS = [
   {
     name: 'euka tea',
     page: 'projects/euka-tea/',   // עמוד הפרויקט: לחיצה על האובייקט פותחת אותו
+    cursorImages: [   // ב-Classic View: שלוש שקיות התה, אחת אחרי השנייה (בגובה של טלפון)
+      { src: 'images/cursor/euka-tea-focus.png', device: 'phone' },
+      { src: 'images/cursor/euka-tea.png', device: 'phone' },
+      { src: 'images/cursor/euka-tea-calm.png', device: 'phone' },
+    ],
     create: createEukaTea,
     tilt: [0.12, 0.6, -0.22],    // מסובב הרבה ימינה ונוטה למטה
     label: 'Branding & Packaging Design',
@@ -696,6 +721,90 @@ updateObjectLinks();
 MOBILE_QUERY.addEventListener('change', updateObjectLinks);
 
 // ==========================================
+// ניסוי: ב-Classic View (במחשב), בהובר על אובייקט או על הכותרת שלו,
+// הסמן הופך לדימויים מהפרויקט (cursorImages ב-OBJECTS), שמתחלפים אחד אחרי השני. מרכז הדימוי בנקודה של העכבר
+// ==========================================
+const cursorImage = document.querySelector('.classic-cursor');
+const classicItems = document.querySelectorAll('.classic-item');  // באותו סדר כמו OBJECTS
+let cursorItem = null;    // האובייקט שהדימויים שלו מוצגים עכשיו
+let cursorIndex = 0;      // איזה דימוי מהרשימה מוצג
+let cursorSwitchAt = 0;   // מתי מחליפים לדימוי הבא (במילישניות)
+const CURSOR_IMAGE_TIME = 700;  // כמה זמן כל דימוי מוצג לפני שמתחלף (במילישניות)
+const objectBounds = new THREE.Box3();
+const boundsCorner = new THREE.Vector3();
+
+// טוענים את הדימויים מראש, כדי שיופיעו מיד כבר בהובר הראשון
+for (const item of OBJECTS) for (const image of item.cursorImages) new Image().src = image.src;
+
+// האזור של פרויקט על המסך: מלבן אחד שמכסה את האובייקט, הכותרת והמשפט שמתחתיה.
+// כך המעבר בין האותיות, או מהאובייקט לכותרת, לא מעלים את הדימוי לרגע (וזה מה שגרם לריצוד)
+function projectArea(item, index) {
+  const area = classicItems[index].getBoundingClientRect();
+  let left = area.left, right = area.right, top = area.top, bottom = area.bottom;
+  objectBounds.setFromObject(item.object);
+  for (let i = 0; i < 8; i++) {
+    boundsCorner.set(
+      i & 1 ? objectBounds.max.x : objectBounds.min.x,
+      i & 2 ? objectBounds.max.y : objectBounds.min.y,
+      i & 4 ? objectBounds.max.z : objectBounds.min.z,
+    ).project(camera);
+    const x = containerRect.left + (boundsCorner.x * 0.5 + 0.5) * containerRect.width;
+    const y = containerRect.top + (-boundsCorner.y * 0.5 + 0.5) * containerRect.height;
+    left = Math.min(left, x); right = Math.max(right, x);
+    top = Math.min(top, y); bottom = Math.max(bottom, y);
+  }
+  return { left, right, top, bottom };
+}
+
+// על איזה פרויקט העכבר עומד (או null)
+function projectUnderPointer() {
+  for (let i = 0; i < OBJECTS.length; i++) {
+    const area = projectArea(OBJECTS[i], i);
+    if (lastClient.x >= area.left && lastClient.x <= area.right && lastClient.y >= area.top && lastClient.y <= area.bottom) return OBJECTS[i];
+  }
+  return null;
+}
+
+// הדימוי זז עם העכבר מיד (ולא רק בפריים הבא), כדי שלא ייגרר מאחוריו
+function moveCursorImage() {
+  cursorImage.style.transform = `translate(${lastClient.x}px, ${lastClient.y}px) translate(-50%, -50%)`;
+}
+window.addEventListener('pointermove', (event) => {
+  if (cursorItem && event.pointerType === 'mouse') moveCursorImage();
+});
+
+// מציג דימוי מהרשימה, בגודל של המכשיר שבו
+function showCursorImage(item, index) {
+  const image = item.cursorImages[index];
+  cursorIndex = index;
+  cursorSwitchAt = performance.now() + CURSOR_IMAGE_TIME;
+  cursorImage.src = image.src;
+  cursorImage.dataset.device = image.device;
+}
+
+// בכל פריים: מציגים, מחליפים או מסתירים את הדימוי, ומזיזים אותו אחרי העכבר
+function updateCursorImage() {
+  // רק כשכל האובייקטים כבר יושבים במקום שלהם ב-Classic View (לא בזמן המעבר בין התצוגות).
+  // גם כשמסובבים אובייקט הדימוי נשאר (של האובייקט שמסובבים)
+  const arrived = OBJECTS.every((each) => !each.travel);
+  const item = view !== 'classic' || !pointerInside || !arrived ? null : turning || projectUnderPointer();
+  if (item !== cursorItem) {
+    cursorItem = item;
+    if (item) showCursorImage(item, 0);  // כל הובר מתחיל מהדימוי הראשון
+    cursorImage.classList.toggle('is-visible', Boolean(item));
+    hero.classList.toggle('has-cursor-image', Boolean(item));  // הסמן הרגיל מוסתר (styles.css)
+  }
+  if (item) {
+    // הגיע הזמן: עוברים לדימוי הבא, ובסוף חוזרים לראשון
+    if (item.cursorImages.length > 1 && performance.now() >= cursorSwitchAt) {
+      showCursorImage(item, (cursorIndex + 1) % item.cursorImages.length);
+    }
+    hero.style.cursor = 'none';
+    moveCursorImage();
+  }
+}
+
+// ==========================================
 // ניעור הטלפון: האובייקטים עפים לכיוון ההפוך לתנועה (כמו דברים בקופסה שמנערים)
 // ==========================================
 let lastShake = 0;
@@ -1126,6 +1235,7 @@ function update() {
       hideLabel();
     }
   }
+  updateCursorImage();
 
   for (const item of OBJECTS) {
     const object = item.object;
